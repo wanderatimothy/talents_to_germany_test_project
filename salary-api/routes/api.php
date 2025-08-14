@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\SalaryController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\UserController;
 
 Route::post('/login', [AuthController::class, 'login']);
 
@@ -16,4 +17,7 @@ Route::middleware('auth:sanctum')->group(function () {
         return response()->json(['message' => 'Logged out successfully']);
     });
     Route::apiResource('salaries', SalaryController::class)->except(['store']);
+    Route::apiResource('users', UserController::class);
+    Route::put('/profile', [UserController::class, 'updateProfile']);
+    Route::post('/reset-password', [UserController::class, 'resetPassword']);
 });

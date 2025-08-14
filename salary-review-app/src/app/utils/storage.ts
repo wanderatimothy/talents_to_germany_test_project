@@ -1,6 +1,6 @@
-import { EncryptStorage } from "encrypt-storage";
+import { EncryptStorage } from 'encrypt-storage';
 
-const storageKey = 'salaryReviewData';
+
 
 let browserStorageApi: {
     localStorage: EncryptStorage;
@@ -9,12 +9,12 @@ let browserStorageApi: {
 
 if (typeof window !== 'undefined') {
     browserStorageApi = {
-        localStorage: new EncryptStorage(storageKey, {
+        localStorage: new EncryptStorage("salaryReviewData", {
             prefix: 'salaryReviewApp',
             storageType: 'localStorage',
             encAlgorithm: 'AES'
         }),
-        sessionStorage: new EncryptStorage(storageKey, {
+        sessionStorage: new EncryptStorage("salaryReviewData", {
             prefix: 'salaryReviewApp',
             storageType: 'sessionStorage',
             encAlgorithm: 'AES'

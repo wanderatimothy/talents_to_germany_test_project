@@ -18,12 +18,20 @@ class SalaryApiTest extends TestCase
         $user = User::factory()->create();
         Sanctum::actingAs($user);
 
-        Salary::factory()->count(5)->create();
+        Salary::factory()->count(15)->create();
 
         $response = $this->getJson('/api/salaries');
 
         $response->assertStatus(200)
-            ->assertJsonCount(5);
+            ->assertJsonStructure([
+                'data',
+                'current_page',
+                'last_page',
+                'from',
+                'to',
+                'total',
+            ])
+            ->assertJsonCount(20, 'data');
     }
 
     public function test_user_can_create_salary()
@@ -35,6 +43,7 @@ class SalaryApiTest extends TestCase
             'name' => $this->faker->name,
             'email' => $this->faker->unique()->safeEmail,
             'salary_local' => $this->faker->numberBetween(30000, 100000),
+            'currency' => $this->faker->randomElement(['UGX', 'TSH', 'KSH', 'USD', 'RWF']),
         ];
 
         $response = $this->postJson('/api/salaries', $salaryData);
@@ -54,6 +63,7 @@ class SalaryApiTest extends TestCase
             'salary_local' => $this->faker->numberBetween(30000, 100000),
             'salary_euros' => $this->faker->numberBetween(2000, 5000),
             'commission' => $this->faker->numberBetween(500, 1000),
+            'currency' => $this->faker->randomElement(['UGX', 'TSH', 'KSH', 'USD', 'RWF']),
         ];
 
         $response = $this->putJson("/api/salaries/{$salary->id}", $updateData);

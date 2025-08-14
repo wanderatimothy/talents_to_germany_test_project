@@ -36,22 +36,35 @@ interface Salary {
 export default function Admin() {
   const [submissionsToday, setSubmissionsToday] = useState(0);
   const [salaryData, setSalaryData] = useState<Salary[]>([]);
+  const [staffCount, setStaffCount] = useState(0);
+  const [adminCount, setAdminCount] = useState(0);
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const res = await axios.get('/salaries');
-        const salaries = res.data.data;
-        setSalaryData(salaries);
+    const fetchData = () => {
+      axios.get('/salaries')
+        .then(res => {
+          const salaries = res.data.data;
+          setSalaryData(salaries);
 
-        const today = new Date().toISOString().slice(0, 10);
-        const todaySubmissions = salaries.filter(
-          (s: Salary) => s.created_at.slice(0, 10) === today
-        ).length;
-        setSubmissionsToday(todaySubmissions);
-      } catch (error) {
-        console.error('Failed to fetch data', error);
-      }
+          const today = new Date().toISOString().slice(0, 10);
+          const todaySubmissions = salaries.filter(
+            (s: Salary) => s.created_at.slice(0, 10) === today
+          ).length;
+          setSubmissionsToday(todaySubmissions);
+        })
+        .catch(error => {
+          console.error('Failed to fetch salary data', error);
+        });
+
+      axios.get('/users')
+        .then(res => {
+          const users = res.data.data;
+          setStaffCount(users.filter((u: any) => u.role === 'staff').length);
+          setAdminCount(users.filter((u: any) => u.role === 'admin').length);
+        })
+        .catch(error => {
+          console.error('Failed to fetch user data', error);
+        });
     };
     fetchData();
   }, []);
@@ -74,6 +87,20 @@ export default function Admin() {
           <div className="bg-white p-4 rounded-lg shadow">
             <h2 className="text-lg font-bold">Submissions Today</h2>
             <p className="text-3xl">{submissionsToday}</p>
+          </div>
+          <div className="bg-blue-500 text-white p-4 rounded-lg shadow flex items-center">
+            <svg className="w-12 h-12 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 016-6h6a6 6 0 016 6v1h-3"></path></svg>
+            <div>
+              <h2 className="text-lg font-bold">Staff</h2>
+              <p className="text-3xl">{staffCount}</p>
+            </div>
+          </div>
+          <div className="bg-green-500 text-white p-4 rounded-lg shadow flex items-center">
+            <svg className="w-12 h-12 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 9l4-4 4 4m0 6l-4 4-4-4"></path></svg>
+            <div>
+              <h2 className="text-lg font-bold">Admins</h2>
+              <p className="text-3xl">{adminCount}</p>
+            </div>
           </div>
         </div>
         <div className="bg-white p-4 rounded-lg shadow">

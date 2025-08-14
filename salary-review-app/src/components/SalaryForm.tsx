@@ -48,7 +48,7 @@ const clearFormErrors = () => {
       })
       .catch((error) => {
       clearFormErrors();
-         if(error.response.status === 422) {
+         if(error.response && error.response.status === 422) {
             const errors = error.response.data;
             setNameError(errors.name ? errors.name.join(', ') : '');
             setEmailError(errors.email ? errors.email.join(', ') : '');
@@ -57,6 +57,7 @@ const clearFormErrors = () => {
             toastr.error('Please fix the errors in the form. Then try again.');
             return;
       }
+      toastr.error('An unexpected error occurred.');
         
       }).finally(() => {
           setIsSubmitting(false);

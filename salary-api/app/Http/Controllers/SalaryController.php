@@ -38,6 +38,7 @@ class SalaryController extends Controller
             [
                 'name' => $request->name,
                 'salary_local' => $request->salary_local,
+                'currency' => $request->currency,
             ]
         );
 

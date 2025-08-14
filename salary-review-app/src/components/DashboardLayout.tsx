@@ -56,12 +56,33 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </svg>
             Submissions
           </Link>
+          <Link href="/admin/users" className="flex items-center py-2.5 px-4 rounded transition duration-200 hover:bg-blue-500 font-bold hover:text-white">
+            <svg
+              className="w-6 h-6 mr-2"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 016-6h6a6 6 0 016 6v1h-3"
+              />
+            </svg>
+            User Management
+          </Link>
         </nav>
       </div>
       <div className="flex-1 flex flex-col overflow-hidden">
         <header className="flex justify-between items-center p-4 bg-white border-b">
-          <div></div>
-          <div className='text-slate-900'>{user?.name}</div>
+          <div>
+            <Link href="/admin/profile" className='text-slate-900 hover:underline'>
+                 Profile
+            </Link>
+          </div>
+          <Link href="/admin/profile" className='text-slate-900'>{user?.name}</Link>
         </header>
         {children}
       </div>
