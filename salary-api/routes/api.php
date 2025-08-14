@@ -11,7 +11,7 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::post('/salaries', [SalaryController::class, 'store'])
     ->name('salaries.store');
 Route::middleware('auth:sanctum')->group(function () {
-    Route::logout('/logout', function (Request $request) {
+    Route::post('/logout', function (Request $request) {
         $request->user()->currentAccessToken()->delete();
         return response()->json(['message' => 'Logged out successfully']);
     });

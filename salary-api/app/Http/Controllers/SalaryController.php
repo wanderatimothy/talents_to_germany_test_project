@@ -13,7 +13,7 @@ class SalaryController extends Controller
      */
     public function index()
     {
-        return Salary::all();
+        return response()->json(Salary::query()->paginate(20), 200);
     }
 
     /**
@@ -25,6 +25,8 @@ class SalaryController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
             'salary_local' => 'required|numeric',
+            'salary_euros' => 'nullable|numeric',
+            'currency' => 'nullable|max:3',
         ]);
 
         if ($validator->fails()) {
@@ -39,7 +41,7 @@ class SalaryController extends Controller
             ]
         );
 
-        return $salary;
+        return response()->json($salary, 201);
     }
 
     /**
@@ -47,7 +49,8 @@ class SalaryController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $salary = Salary::findOrFail($id);
+        return response()->json($salary, 200);
     }
 
     /**
@@ -69,7 +72,7 @@ class SalaryController extends Controller
 
         $salary->update($request->all());
 
-        return $salary;
+        return response()->json($salary, 200);
     }
 
     /**
@@ -77,6 +80,9 @@ class SalaryController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $salary = Salary::findOrFail($id);
+        $salary->delete();
+
+        return response()->json(['message' => 'Salary deleted successfully'], 200);
     }
 }
